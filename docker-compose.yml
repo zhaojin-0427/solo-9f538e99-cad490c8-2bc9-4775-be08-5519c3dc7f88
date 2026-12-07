@@ -1,0 +1,14 @@
+services:
+  duidui:
+    build: .
+    container_name: guji-duidui
+    ports:
+      - "5000:5000"
+    volumes:
+      - duidui-data:/data
+    environment:
+      DUIREAD_DB: /data/duidui.db
+    restart: unless-stopped
+
+volumes:
+  duidui-data:

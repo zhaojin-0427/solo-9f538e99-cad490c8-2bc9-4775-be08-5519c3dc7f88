@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}卷目 · 古籍对读{% endblock %}
+{% block body %}
+<section class="card">
+  <h2>新建对读卷</h2>
+  <p class="hint">左右各贴入至多 {{ max_len }} 字的<strong>无标点录文</strong>，空白字符会自动剔除。</p>
+  {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+  <form method="post" action="{{ url_for('create_volume') }}">
+    <label>卷名
+      <input name="title" type="text" maxlength="80" placeholder="例：某书卷第一（甲本／乙本）">
+    </label>
+    <div class="two-col">
+      <label>左录文
+        <textarea name="left_text" rows="8" maxlength="{{ max_len * 2 }}"
+          placeholder="粘贴左侧录文（无标点）"></textarea>
+      </label>
+      <label>右录文
+        <textarea name="right_text" rows="8" maxlength="{{ max_len * 2 }}"
+          placeholder="粘贴右侧录文（无标点）"></textarea>
+      </label>
+    </div>
+    <button type="submit">建卷并对读</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>已有卷目</h2>
+  {% if volumes %}
+  <table class="vol-table">
+    <thead><tr><th>ID</th><th>卷名</th><th>左字数</th><th>右字数</th><th>钉定</th><th></th></tr></thead>
+    <tbody>
+    {% for v in volumes %}
+      <tr>
+        <td>{{ v.id }}</td>
+        <td>{{ v.title }}</td>
+        <td>{{ v.left_text|length }}</td>
+        <td>{{ v.right_text|length }}</td>
+        <td>{{ v.pin_count }}</td>
+        <td><a class="btnlink" href="{{ url_for('reader', volume_id=v.id) }}">打开对读</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="hint">暂无卷目。</p>
+  {% endif %}
+</section>
+{% endblock %}

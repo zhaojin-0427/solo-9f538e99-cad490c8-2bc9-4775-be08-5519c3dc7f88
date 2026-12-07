@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ vol.title }} · 对读{% endblock %}
+{% block body %}
+<section class="reader-head card">
+  <div>
+    <h2>{{ vol.title }} <span class="vid">#{{ vol.id }}</span></h2>
+    <p class="hint" id="stats-line"></p>
+  </div>
+  <div class="legend">
+    <span><i class="sw sw-certain"></i>确定对（所有最优配法共有）</span>
+    <span><i class="sw sw-candidate"></i>疑字（仅部分最优配法）</span>
+    <span><i class="sw sw-pinned"></i>人工钉定</span>
+    <span><i class="sw sw-unmatched"></i>默认配法中落空</span>
+  </div>
+</section>
+
+<div id="alert-box"></div>
+
+<section class="reader-grid">
+  <div class="panel">
+    <h3>左录文（{{ payload.stats.left_len }} 字）</h3>
+    <div class="char-grid" id="grid-L"></div>
+  </div>
+  <div class="panel">
+    <h3>右录文（{{ payload.stats.right_len }} 字）</h3>
+    <div class="char-grid" id="grid-R"></div>
+  </div>
+</section>
+
+<section class="card detail" id="detail-panel">
+  <h3>操作面板</h3>
+  <div id="detail-body">
+    <p class="hint">点选左右各一个字，可钉定为同字对；点疑字可展开两份最优配法。</p>
+  </div>
+</section>
+
+<section class="card doubt" id="doubt-panel" hidden>
+  <div class="doubt-head">
+    <h3>疑字「<span id="doubt-char"></span>」的两份最优配法</h3>
+    <button type="button" class="ghost" id="doubt-close">收起</button>
+  </div>
+  <p class="hint" id="doubt-meta"></p>
+  <div id="doubt-options"></div>
+</section>
+
+<script id="payload" type="application/json">{{ payload | tojson }}</script>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}
